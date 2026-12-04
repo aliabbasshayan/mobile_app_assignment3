@@ -1,0 +1,60 @@
+<resources>
+    <string name="app_name">Android Login App</string>
+    <string name="splash_app_title">Android App Suite</string>
+    <string name="splash_subtitle">Assignment 2 &amp; 3 — Mobile Application Development</string>
+    <string name="str_goto_profile_u">Go to sample <u>Profile</u> screen.</string>
+    <string name="str_goto_login_u">Go to sample <u>Login</u> screen.</string>
+
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+
+    <!-- Login Screen -->
+    <string name="login_title">Account Login</string>
+    <string name="username_label">Username / Email</string>
+    <string name="username_hint">Enter your username or email</string>
+    <string name="password_label">Password</string>
+    <string name="password_hint">Enter your password</string>
+    <string name="btn_login">Login</string>
+    <string name="btn_reset">Reset</string>
+    <string name="link_register">Don\'t have an account? <u>Register here</u></string>
+    <string name="link_forgot_password"><u>Forgot Password?</u></string>
+
+    <!-- Registration Screen -->
+    <string name="register_title">Create New Account</string>
+    <string name="name_label">Full Name</string>
+    <string name="name_hint">Enter your full name</string>
+    <string name="email_label">Email Address</string>
+    <string name="email_hint">Enter your email</string>
+    <string name="confirm_password_label">Confirm Password</string>
+    <string name="confirm_password_hint">Re-enter your password</string>
+    <string name="btn_register">Register</string>
+    <string name="link_already_account">Already have an account? <u>Login</u></string>
+
+    <!-- Forgot Password Screen -->
+    <string name="forgot_password_title">Forgot Password</string>
+    <string name="forgot_password_instructions">Enter your registered email address below to reset your password.</string>
+    <string name="identifier_label">Email Address</string>
+    <string name="identifier_hint">Enter registered email address</string>
+    <string name="btn_verify">Verify &amp; Recover Password</string>
+
+    <!-- Reset Password Screen -->
+    <string name="reset_password_title">Reset Password</string>
+    <string name="new_password_label">New Password</string>
+    <string name="new_password_hint">Enter new password</string>
+    <string name="btn_update_password">Update Password</string>
+    <string name="link_back_to_login"><u>Back to Login</u></string>
+
+    <!-- Dashboard / Main Screen -->
+    <string name="landing_title">Dashboard</string>
+    <string name="welcome_message">Welcome, %1$s!</string>
+    <string name="landing_subtitle">Select a module from the dashboard grid below:</string>
+    <string name="module_profile">User Profile</string>
+    <string name="module_courses">My Courses (SQLite)</string>
+    <string name="module_notifications">Tab Navigation</string>
+    <string name="module_settings">Navigation Drawer</string>
+    <string name="module_analytics">Analytics</string>
+    <string name="module_help">Help &amp; Support</string>
+    <string name="btn_profile">View Profile</string>
+    <string name="btn_logout">Logout</string>
+    <string name="link_back_to_dashboard"><u>Back to Dashboard</u></string>
+</resources>

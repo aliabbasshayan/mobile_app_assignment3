@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp"
+        tools:context=".ProfileActivity">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="20dp"
+            android:text="User Profile &amp; Settings"
+            android:textAlignment="center"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <!-- Profile Header -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#FFFFFF"
+            android:elevation="2dp"
+            android:padding="16dp">
+
+            <ImageView
+                android:id="@+id/profile_image"
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="16dp"
+                android:background="@drawable/ic_launcher_background"
+                android:padding="8dp"
+                android:src="@drawable/logo" />
+
+            <TextView
+                android:id="@+id/profile_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignTop="@id/profile_image"
+                android:layout_toEndOf="@id/profile_image"
+                android:text="admin"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/profile_role"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/profile_name"
+                android:layout_toEndOf="@id/profile_image"
+                android:text="Android Application User"
+                android:textColor="#666666"
+                android:textSize="14sp" />
+        </RelativeLayout>
+
+        <!-- Basic Info Container -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:background="#FFFFFF"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/profile_email"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="Email: admin@example.com"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Phone: +1 (555) 019-2834"
+                android:textSize="15sp" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Technical Skills"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <!-- GridLayout displaying Skill Icons -->
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:alignmentMode="alignMargins"
+            android:columnCount="5"
+            android:rowCount="1"
+            android:useDefaultMargins="true">
+
+            <ImageView
+                android:id="@+id/skill_android"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:contentDescription="Android"
+                android:onClick="onSkillClick"
+                android:src="@drawable/logo" />
+
+            <ImageView
+                android:id="@+id/skill_java"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:contentDescription="Java"
+                android:onClick="onSkillClick"
+                android:src="@drawable/logo" />
+
+            <ImageView
+                android:id="@+id/skill_kotlin"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:contentDescription="Kotlin"
+                android:onClick="onSkillClick"
+                android:src="@drawable/logo" />
+
+            <ImageView
+                android:id="@+id/skill_flutter"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:contentDescription="Flutter"
+                android:onClick="onSkillClick"
+                android:src="@drawable/logo" />
+
+            <ImageView
+                android:id="@+id/skill_react"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:contentDescription="React Native"
+                android:onClick="onSkillClick"
+                android:src="@drawable/logo" />
+        </GridLayout>
+
+        <Button
+            android:id="@+id/btnLogoutProfile"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:onClick="logout"
+            android:text="@string/btn_logout" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp"
+            android:onClick="goToDashboard"
+            android:text="@string/link_back_to_dashboard"
+            android:textStyle="italic" />
+
+    </LinearLayout>
+</ScrollView>
