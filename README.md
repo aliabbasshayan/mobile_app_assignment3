@@ -1,6 +1,6 @@
-# Android Application Suite — Assignment 2 & 3 (Java + XML)
+# Android Application Suite — Assignment 2, 3 & 4 (Java + XML)
 
-An enhanced Android application featuring complete authentication, local SQLite data integration, custom & default data adapters, options/context/popup menus, and tab & drawer navigation built using **Java** and **XML layout resources** in Android Studio.
+An enhanced Android application featuring complete authentication, local SQLite data integration, custom & default data adapters, options/context/popup menus, tab & drawer navigation, offline storage sync, REST API web services, and an embedded WebView mini-browser built using **Java** and **XML layout resources** in Android Studio.
 
 ---
 
@@ -11,25 +11,24 @@ An enhanced Android application featuring complete authentication, local SQLite 
    - Built using **ConstraintLayout**.
    - Displays app logo, title, and loading bar, navigating to Login after 2 seconds.
 2. **Login Screen ([MainActivity.java](app/src/main/java/com/example/myapplication/MainActivity.java))**
-   - Hardcoded default credentials (`admin` / `password123`) and dynamic user credentials.
+   - Hardcoded default credentials (`admin` / `password123`) and dynamic user credentials saved in `SharedPreferences`.
    - Includes inputs for username/email and password, reset button, and navigation links.
 3. **Registration Screen ([RegisterActivity.java](app/src/main/java/com/example/myapplication/RegisterActivity.java))**
    - Full Name, Email, Password, and Confirm Password with complete regex and validation.
 4. **Forgot & Reset Password Screens ([ForgotPasswordActivity.java](app/src/main/java/com/example/myapplication/ForgotPasswordActivity.java) & [ResetPasswordActivity.java](app/src/main/java/com/example/myapplication/ResetPasswordActivity.java))**
    - Account recovery and password update flow.
 5. **Dashboard Screen ([LandingActivity.java](app/src/main/java/com/example/myapplication/LandingActivity.java))**
-   - **GridLayout** displaying module cards (Courses, Tab View, Navigation Drawer, Profile, Analytics, Support).
+   - **GridLayout** displaying module cards (Courses, Tab View, Navigation Drawer, Web Services, Mini Browser, Profile).
 6. **Profile / Settings Screen ([ProfileActivity.java](app/src/main/java/com/example/myapplication/ProfileActivity.java))**
    - Displays user details and technical skills grid with logout functionality.
 
 ---
 
-### 🚀 Assignment 3 Features (Newly Implemented)
+### 🚀 Assignment 3 Features
 
 1. **SQLite Database Integration ([DatabaseHelper.java](app/src/main/java/com/example/myapplication/DatabaseHelper.java))**
    - SQLite OpenHelper managing an internal `courses` table.
-   - Pre-seeded initial data on creation.
-   - Full CRUD support: Insert, Read, Update, and Delete courses dynamically.
+   - Pre-seeded initial data on creation with full CRUD support (Insert, Read, Update, Delete).
 
 2. **Custom & Default Adapters ([CourseAdapter.java](app/src/main/java/com/example/myapplication/CourseAdapter.java) & [NewsFragment.java](app/src/main/java/com/example/myapplication/NewsFragment.java))**
    - **Custom Adapter (`CourseAdapter`):** Binds SQLite `CourseItem` objects to a `RecyclerView` card layout ([item_course.xml](app/src/main/res/layout/item_course.xml)).
@@ -42,21 +41,37 @@ An enhanced Android application featuring complete authentication, local SQLite 
 
 4. **Navigation Components**
    - **Navigation Drawer ([DrawerActivity.java](app/src/main/java/com/example/myapplication/DrawerActivity.java)):** `DrawerLayout` with side `NavigationView` ([menu_drawer.xml](app/src/main/res/menu/menu_drawer.xml)) and custom header view ([nav_header.xml](app/src/main/res/layout/nav_header.xml)).
-   - **Tab Navigation ([TabNavigationActivity.java](app/src/main/java/com/example/myapplication/TabNavigationActivity.java)):** `TabLayout` integrated with `ViewPager2` and `FragmentStateAdapter` ([TabPagerAdapter.java](app/src/main/java/com/example/myapplication/TabPagerAdapter.java)) switching between:
-     - 📚 **Courses Tab:** Course Catalog (SQLite + RecyclerView + Menus)
-     - 📢 **News Tab:** Academic Announcements (ListView + Default Adapter)
-     - ⚙️ **Settings Tab:** App Preferences & System Info
+   - **Tab Navigation ([TabNavigationActivity.java](app/src/main/java/com/example/myapplication/TabNavigationActivity.java)):** `TabLayout` integrated with `ViewPager2` and `FragmentStateAdapter` ([TabPagerAdapter.java](app/src/main/java/com/example/myapplication/TabPagerAdapter.java)).
 
 ---
 
-## ⚙️ Mandatory Technical Requirements Checklist
+### 🌐 Assignment 4 Features (Newly Implemented)
 
-- [x] **Same Application Base:** Continued development on the existing Java + XML project.
-- [x] **Data Source Integration:** Internal SQLite database (`AppDatabase.db`) with pre-seeded data and full CRUD.
-- [x] **Adapters:** Custom `CourseAdapter` for RecyclerView and default `ArrayAdapter` for ListView.
-- [x] **Menus:** Options Menu, Context Menu (on long click), and Popup Menu (on overflow button tap).
-- [x] **Navigation Components:** Both `TabLayout` + `ViewPager2` Tab Navigation and `DrawerLayout` + `NavigationView` Navigation Drawer.
-- [x] **User Interface & Layouts:** `ConstraintLayout`, `LinearLayout`, and `GridLayout` layouts with consistent theme and night-mode support (`values-night/colors.xml`).
+1. **Offline Support & Storage Sync ([OfflineSyncManager.java](app/src/main/java/com/example/myapplication/OfflineSyncManager.java))**
+   - Internal storage manager integrating **SharedPreferences** (last sync timestamp, sync preferences, network connectivity) and **SQLite** database.
+   - Automatic offline fallback serving cached SQLite data when device is disconnected.
+
+2. **Web Services & REST API Integration ([WebServiceActivity.java](app/src/main/java/com/example/myapplication/WebServiceActivity.java))**
+   - Background HTTP API connection querying public REST endpoint (`https://jsonplaceholder.typicode.com/posts`).
+   - Supports **GET** (fetch & parse JSON posts into a RecyclerView via `ApiPostAdapter.java`) and **POST** (submit new data payload to remote API).
+   - Live network status monitoring (Online / Offline mode).
+
+3. **Embedded Mini Browser Module ([WebViewActivity.java](app/src/main/java/com/example/myapplication/WebViewActivity.java))**
+   - Built-in `WebView` module with custom `WebViewClient` and `WebChromeClient`.
+   - URL address bar, horizontal loading progress bar, back/forward/refresh navigation controls.
+   - Quick Bookmark shortcuts (Google, Wikipedia, GitHub, Android Docs).
+
+---
+
+## ⚙️ Technical Requirements Checklist
+
+- [x] **Single Application Base:** Extended the existing Java + XML project across Assignments 2, 3, and 4.
+- [x] **Data Source & Offline Support:** SQLite Database (`AppDatabase.db`) + `SharedPreferences` for offline caching and sync tracking.
+- [x] **Web Services:** REST API integration supporting GET & POST HTTP requests with JSON parsing.
+- [x] **WebView Module:** Custom mini browser inside the app supporting web navigation and quick bookmarks.
+- [x] **Adapters:** Custom `CourseAdapter` and `ApiPostAdapter` for RecyclerView, default `ArrayAdapter` for ListView.
+- [x] **Menus:** Options Menu, Context Menu, and Popup Menu.
+- [x] **Navigation:** Both Tab Navigation (`TabLayout` + `ViewPager2`) and Navigation Drawer (`DrawerLayout` + `NavigationView`).
 
 ---
 
@@ -74,7 +89,12 @@ An enhanced Android application featuring complete authentication, local SQLite 
    ├──► [Navigation Drawer]                      │
    │       ├── Course Catalog (SQLite)           ▼
    │       ├── Tab View (ViewPager2) ◄── [Reset Password]
-   │       └── Profile & Settings
+   │       ├── Web Services & REST API Sync
+   │       └── Mini Browser (WebView)
+   │
+   ├──► [Web Services Screen] ──► REST API (GET / POST JSON)
+   │
+   ├──► [Mini Browser Screen] ──► Embedded WebView Module
    │
    └──► [Tab Navigation]
            ├── Tab 1: Course Catalog (RecyclerView + SQLite + Menus)
