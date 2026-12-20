@@ -109,6 +109,12 @@ public class DrawerActivity extends AppCompatActivity implements NavigationView.
             Intent intent = new Intent(this, ProfileActivity.class);
             intent.putExtra(MainActivity.EXTRA_USERNAME, username);
             startActivity(intent);
+        } else if (id == R.id.nav_web_services) {
+            Intent intent = new Intent(this, WebServiceActivity.class);
+            startActivity(intent);
+        } else if (id == R.id.nav_mini_browser) {
+            Intent intent = new Intent(this, WebViewActivity.class);
+            startActivity(intent);
         } else if (id == R.id.nav_logout) {
             logout();
         }

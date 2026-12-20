@@ -73,9 +73,13 @@ public class LandingActivity extends AppCompatActivity {
             intent.putExtra(MainActivity.EXTRA_USERNAME, username);
             startActivity(intent);
         } else if (id == R.id.cardAnalytics) {
-            Toast.makeText(this, "Module: Analytics & Stats", Toast.LENGTH_SHORT).show();
+            // Open Web Services & REST API Sync Module
+            Intent intent = new Intent(this, WebServiceActivity.class);
+            startActivity(intent);
         } else if (id == R.id.cardHelp) {
-            Toast.makeText(this, "Module: Help & Technical Support", Toast.LENGTH_SHORT).show();
+            // Open Embedded Mini Browser (WebView)
+            Intent intent = new Intent(this, WebViewActivity.class);
+            startActivity(intent);
         }
     }
 

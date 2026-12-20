@@ -52,8 +52,8 @@
     <string name="module_courses">My Courses (SQLite)</string>
     <string name="module_notifications">Tab Navigation</string>
     <string name="module_settings">Navigation Drawer</string>
-    <string name="module_analytics">Analytics</string>
-    <string name="module_help">Help &amp; Support</string>
+    <string name="module_analytics">Web Services &amp; REST</string>
+    <string name="module_help">Mini Browser (WebView)</string>
     <string name="btn_profile">View Profile</string>
     <string name="btn_logout">Logout</string>
     <string name="link_back_to_dashboard"><u>Back to Dashboard</u></string>
